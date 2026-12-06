@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var API_URL = 'https://script.google.com/macros/s/AKfycbzf7P3kPQDhqhKMlE0freAwL18lif-rsGUY52hNxnG7-o9qUWLqdijuotz2-YvJk_Zy/exec?api=products';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbx7f7M8Yy8m78rRBWyPS7qmR0n4Hf5LlwXfxj3whJXMa38pzfczNbJ2U1WketWoDF_j/exec?api=products';
   var PAGE_SIZE = 24;
   var memoryLang = 'ar';
 
@@ -186,7 +186,7 @@
       loading: 'جاري تحميل المختارات…',
       errText: 'تعذّر تحميل المنتجات. تحققي من اتصالكِ بالإنترنت وحاولي مرة أخرى.',
       tryAgain: 'إعادة المحاولة',
-      currency: 'ر.س'
+      currency: CFG.currency
     }
   };
 
@@ -535,7 +535,7 @@
     state.loading = true;
     state.error = false;
     render();
-    fetch(API_URL)
+    fetch(API_URL, { method: 'GET', redirect: 'follow' })
       .then(function (res) {
         if (!res.ok) throw new Error('Network error');
         return res.json();
