@@ -36,7 +36,7 @@
       </a>
       <div class="bar-actions">
         <form id="searchForm" class="search" role="search" onsubmit="return false;">
-          <input id="q" type="search" placeholder="ابحثي عن عطور، حقائب، أو ماركات..." aria-label="البحث في المنتجات" autocomplete="off">
+          <input id="q" type="search" placeholder="ابحثي عن عطور، حقائب، توزيعات، أو ماركات..." aria-label="البحث في المنتجات" autocomplete="off">
         </form>
         <button type="button" id="langBtn" class="lang-btn" aria-label="Switch language">EN</button>
       </div>
@@ -62,8 +62,8 @@
     const link = e.target.closest('a[href]');
     if (!link || typeof fbq !== 'function') return;
     const href = link.href || '';
-    if (href.includes('amazon.sa') || href.includes('noon.com')) {
-      const store = href.includes('amazon.sa') ? 'Amazon' : 'Noon';
+    if (href.includes('amazon.sa') || href.includes('noon.com') || href.includes('alibaba.com')) {
+      const store = href.includes('amazon.sa') ? 'Amazon' : (href.includes('noon.com') ? 'Noon' : 'Alibaba');
       fbq('track', 'InitiateCheckout', {
         content_category: store,
         content_name: (link.textContent || '').trim().slice(0, 100)
