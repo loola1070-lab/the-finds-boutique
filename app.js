@@ -22,6 +22,7 @@
     { name: 'Shoes', nameAr: 'الأحذية', slug: 'shoes' },
     { name: 'Beauty', nameAr: 'الجمال', slug: 'beauty' },
     { name: 'Watches', nameAr: 'الساعات', slug: 'watches' },
+    { name: 'Gifts & Favors', nameAr: 'توزيعات وهدايا', slug: 'gifts-favors' },
     { name: 'Curated Randoms', nameAr: 'عشوائيات مختارة', slug: 'curated-randoms' }
   ];
 
@@ -68,6 +69,7 @@
     'Shoes': 'الأحذية',
     'Beauty': 'الجمال',
     'Watches': 'الساعات',
+    'Gifts & Favors': 'توزيعات وهدايا',
     'Curated Randoms': 'عشوائيات مختارة'
   };
 
@@ -76,7 +78,7 @@
       toggleBtn: 'عربي',
       skip: 'Skip to products',
       tagline: CFG.tagline,
-      searchPh: 'Search perfumes, bags, brands',
+      searchPh: 'Search perfumes, bags, gifts, brands',
       searchAria: 'Search products',
       home: 'Home',
       about: 'About Us',
@@ -85,11 +87,13 @@
       all: 'All',
       shopNow: 'Shop Now',
       shopOnNoon: 'Shop on Noon',
+      shopOnAlibaba: 'Shop on Alibaba',
       shopNowAria: 'Shop Now: {name} (opens in a new tab)',
       shopOnNoonAria: 'Shop on Noon: {name} (opens Noon in a new tab)',
+      shopOnAlibabaAria: 'Shop on Alibaba: {name} (opens Alibaba in a new tab)',
       saveBadge: 'Save {n}%',
       heroTitle: 'Curated finds for every day.',
-      heroSub: 'Perfumes, bags, jewelry, shoes, beauty and watches we have picked out for you, with every purchase completed on Noon Saudi Arabia or Amazon.',
+      heroSub: 'Perfumes, bags, jewelry, shoes, beauty, watches, and gifts we have picked out for you, with every purchase completed on Noon Saudi Arabia, Amazon, or Alibaba.',
       shopAllBtn: 'Shop all finds',
       shopByCol: 'Shop by collection',
       oneFind: '1 find',
@@ -117,8 +121,8 @@
       noMatchText: 'Try a brand, a product type or a category name.',
       priceNote: 'Prices and availability are set by the retailer and may change. ',
       disclosureText: CFG.affiliateDisclosure,
-      footerRights: '© ' + new Date().getFullYear() + ' ' + CFG.brandName + '. Products are sold by Noon Saudi Arabia and Amazon.',
-      aboutP1: CFG.brandName + ' is a curated edit of perfumes, bags, jewelry and accessories, shoes, beauty and watches. We choose the pieces we think are worth a look, and we link you straight to them.',
+      footerRights: '© ' + new Date().getFullYear() + ' ' + CFG.brandName + '. Products are sold by Noon Saudi Arabia, Amazon, and Alibaba.',
+      aboutP1: CFG.brandName + ' is a curated edit of perfumes, bags, jewelry and accessories, shoes, beauty, watches, and gifts & favors. We choose the pieces we think are worth a look, and we link you straight to them.',
       aboutP2: 'We do not sell products, take payments or ship orders. When you press the shop button you go to the retailer, where you complete your purchase. Prices, delivery and returns are handled by the retailer.',
       discP2: 'The prices shown here were entered by us and may change on the retailer site. The price you see at checkout is the price that applies.',
       contactP1: 'Questions about this website or a product listing? Get in touch.',
@@ -134,7 +138,7 @@
       toggleBtn: 'EN',
       skip: 'تخطي إلى المنتجات',
       tagline: CFG.taglineAr,
-      searchPh: 'ابحثي عن عطور، حقائب، أو ماركات...',
+      searchPh: 'ابحثي عن عطور، حقائب، توزيعات، أو ماركات...',
       searchAria: 'البحث في المنتجات',
       home: 'الرئيسية',
       about: 'من نحن',
@@ -143,11 +147,13 @@
       all: 'الكل',
       shopNow: 'تسوق الآن',
       shopOnNoon: 'تسوق الآن من نون',
+      shopOnAlibaba: 'تسوق الآن من علي بابا',
       shopNowAria: 'تسوق الآن: {name}',
       shopOnNoonAria: 'تسوق الآن من نون: {name}',
+      shopOnAlibabaAria: 'تسوق الآن من علي بابا: {name}',
       saveBadge: 'وفر {n}%',
       heroTitle: 'اختيارات منتقاة بعناية لكل يوم.',
-      heroSub: 'تشكيلة مختارة بعناية من العطور، والحقائب، والمجوهرات والإكسسوارات، والأحذية، ومنتجات التجميل، والساعات، ومختارات متنوعة عبر نون وأمازون.',
+      heroSub: 'تشكيلة مختارة بعناية من العطور، والحقائب، والمجوهرات والإكسسوارات، والأحذية، ومنتجات التجميل، والساعات، وتوزيعات وهدايا المناسبات عبر نون وأمازون وعلي بابا.',
       shopAllBtn: 'تصفح جميع المختارات',
       shopByCol: 'تسوق حسب القسم',
       oneFind: 'منتج واحد',
@@ -175,8 +181,8 @@
       noMatchText: 'جرّبي البحث باسم ماركة أو نوع منتج أو قسم آخر.',
       priceNote: 'الأسعار والتوفر تحددهما المتاجر المعتمدة وقد يتغيران. ',
       disclosureText: CFG.affiliateDisclosureAr,
-      footerRights: '© ' + new Date().getFullYear() + ' ' + CFG.brandName + '. المنتجات مقدمة عبر متاجر معتمدة كنون وأمازون.',
-      aboutP1: CFG.brandName + ' هو مساحة منتقاة بعناية تضم تشكيلة مختارة من العطور، والحقائب، والمجوهرات والإكسسوارات، والأحذية، ومنتجات التجميل، والساعات. نختار لكِ القطع التي تستحق الاقتناء ونربطكِ بها مباشرة.',
+      footerRights: '© ' + new Date().getFullYear() + ' ' + CFG.brandName + '. المنتجات مقدمة عبر متاجر معتمدة كنون وأمازون وعلي بابا.',
+      aboutP1: CFG.brandName + ' هو مساحة منتقاة بعناية تضم تشكيلة مختارة من العطور، والحقائب، والمجوهرات والإكسسوارات، والأحذية، ومنتجات التجميل، والساعات، وتوزيعات وهدايا المناسبات. نختار لكِ القطع التي تستحق الاقتناء ونربطكِ بها مباشرة.',
       aboutP2: 'نحن لا نبيع المنتجات بشكل مباشر، ولا نستقبل المدفوعات أو نشحن الطلبات. عند الضغط على زر تسوق الآن، تنتقلين مباشرة إلى المتجر لإتمام عملية الشراء، حيث تتولى المنصة المعنية الأسعار والتوصيل والإرجاع.',
       discP2: 'تم إدخال الأسعار المعروضة هنا من قِبلنا وقد تتغير على المتجر. السعر المعتمد هو السعر الظاهر لكِ على المتجر عند إتمام الدفع.',
       contactP1: 'هل لديكِ استفسار حول الموقع أو أحد المنتجات المعروضة؟ يسعدنا تواصلكِ معنا.',
@@ -193,6 +199,11 @@
   function isAmazonUrl(url) {
     var lower = String(url || '').toLowerCase();
     return lower.indexOf('amazon.') !== -1 || lower.indexOf('amzn.to') !== -1 || lower.indexOf('link.amazon') !== -1;
+  }
+
+  function isAlibabaUrl(url) {
+    var lower = String(url || '').toLowerCase();
+    return lower.indexOf('alibaba.com') !== -1;
   }
 
   function t(key, vars) {
@@ -344,6 +355,12 @@
   function card(p) {
     var save = savePercent(p);
     var isAmz = isAmazonUrl(p.link);
+    var isAli = isAlibabaUrl(p.link);
+    var btnText = isAli ? t('shopOnAlibaba') : (isAmz ? t('shopNow') : t('shopOnNoon'));
+    var btnAria = isAli
+      ? t('shopOnAlibabaAria', { name: p.name })
+      : (isAmz ? t('shopNowAria', { name: p.name }) : t('shopOnNoonAria', { name: p.name }));
+
     return h('article', { class: 'card' }, [
       h('div', { class: 'frame' }, [productImage(p), save > 0 ? h('span', { class: 'tag', text: t('saveBadge', { n: save }) }) : null]),
       h('div', { class: 'body' }, [
@@ -356,8 +373,8 @@
         ]),
         h('a', {
           class: 'btn shop', href: p.link, target: '_blank', rel: 'sponsored noopener noreferrer',
-          text: isAmz ? t('shopNow') : t('shopOnNoon'),
-          'aria-label': isAmz ? t('shopNowAria', { name: p.name }) : t('shopOnNoonAria', { name: p.name })
+          text: btnText,
+          'aria-label': btnAria
         })
       ])
     ]);
@@ -543,7 +560,11 @@
       .then(function (data) {
         state.products = Array.isArray(data.products) ? data.products : [];
         if (Array.isArray(data.categories) && data.categories.length) {
-          state.categories = data.categories;
+          state.categories = data.categories.slice();
+          var hasGifts = state.categories.some(function (c) { return c.slug === 'gifts-favors' || c.name === 'Gifts & Favors'; });
+          if (!hasGifts) {
+            state.categories.push({ name: 'Gifts & Favors', nameAr: 'توزيعات وهدايا', slug: 'gifts-favors' });
+          }
         }
         state.loading = false;
         render();
