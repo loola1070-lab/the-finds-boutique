@@ -86,7 +86,7 @@
 
   <div class="tfb-social-stack">
     <!-- 1. رابط متجر أمازون -->
-    <a href="ضع_رابط_متجر_أمازون_هنا"
+    <a href="https://link.amazon/B0heua1qU"
        target="_blank"
        rel="noopener noreferrer"
        class="tfb-social-btn"
@@ -100,7 +100,7 @@
     </a>
 
     <!-- 2. رابط متجر نون -->
-    <a href="ضع_رابط_متجر_نون_هنا"
+    <a href="https://s.noon.com/25qBhkPLMoU"
        target="_blank"
        rel="noopener noreferrer"
        class="tfb-social-btn"
@@ -181,8 +181,8 @@
     const link = e.target.closest('a[href]');
     if (!link || typeof fbq !== 'function') return;
     const href = link.href || '';
-    if (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('noon.com') || href.includes('alibaba.com')) {
-      const store = (href.includes('amazon.sa') || href.includes('amzn.to')) ? 'Amazon' : (href.includes('noon.com') ? 'Noon' : 'Alibaba');
+    if (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('link.amazon') || href.includes('noon.com') || href.includes('alibaba.com')) {
+      const store = (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('link.amazon')) ? 'Amazon' : (href.includes('noon.com') ? 'Noon' : 'Alibaba');
       fbq('track', 'InitiateCheckout', {
         content_category: store,
         content_name: (link.textContent || '').trim().slice(0, 100)
