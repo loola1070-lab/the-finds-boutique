@@ -26,7 +26,13 @@
       justify-content: center;
       gap: 10px;
     }
-    .tfb-action-btn {
+
+    /* لون موحد لجميع الأزرار */
+    .tfb-action-btn,
+    .tfb-action-btn--gold,
+    .tfb-action-btn--soft {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -34,186 +40,56 @@
       padding: 11px 18px;
       background: #514536;
       color: #FFFDF9;
-      border: 1px solid #B89A63;
+      border: 1.5px solid #B89A63;
       border-radius: 999px;
       font-family: 'Tajawal', 'Jost', sans-serif;
       font-size: 14px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(81, 69, 54, 0.18);
+      box-shadow: 0 4px 14px rgba(81, 69, 54, 0.22);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
+
+    /* تأثير اللمعة الضوئية المتحركة */
+    .tfb-action-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 253, 249, 0.35),
+        transparent
+      );
+      animation: tfbShimmer 3.8s infinite;
+    }
+
+    /* نبض هادئ ومميز لزر كود الخصم */
+    .tfb-action-btn--gold {
+      animation: tfbPulse 2.4s infinite ease-in-out;
+    }
+
     .tfb-action-btn:hover {
       background: #3d3327;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(81, 69, 54, 0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(81, 69, 54, 0.32);
     }
-    /* تمييز زر كود الخصم بلون ذهبي شامبين ملفت */
-    .tfb-action-btn--gold {
-      background: linear-gradient(135deg, #C7A972 0%, #B89A63 100%);
-      color: #FFFDF9;
-      border-color: #9e814e;
-    }
-    .tfb-action-btn--gold:hover {
-      background: linear-gradient(135deg, #b89a63 0%, #9e814e 100%);
-    }
-    /* زر السوشيال بدرجة هادئة متناسقة */
-    .tfb-action-btn--soft {
-      background: #FFFDF9;
-      color: #514536;
-      border: 1.5px solid #B89A63;
-    }
-    .tfb-action-btn--soft:hover {
-      background: #514536;
-      color: #FFFDF9;
-    }
+
     .tfb-btn-icon {
       font-size: 16px;
       line-height: 1;
+      animation: tfbFloat 2.8s infinite ease-in-out;
     }
-    @media (max-width: 600px) {
-      .tfb-hero-actions {
-        margin: 12px 12px 4px;
-        padding: 12px;
-        gap: 8px;
-      }
-      .tfb-action-btn {
-        font-size: 13px;
-        padding: 10px 14px;
-        flex: 1 1 calc(50% - 8px);
-      }
+
+    @keyframes tfbShimmer {
+      0% { left: -120%; }
+      45% { left: 140%; }
+      100% { left: 140%; }
     }
-  </style>
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1135112882656338');
-  fbq('track', 'PageView');
-  </script>
-  <!-- End Meta Pixel Code -->
-</head>
-<body>
-  <a class="skip" id="skipLink" href="#app">تخطي إلى المنتجات</a>
 
-  <header class="top">
-    <div class="bar">
-      <a href="#home" id="logo" class="logo" aria-label="The Finds Boutique, home">
-        <span class="logo-name">The Finds Boutique</span>
-        <span class="logo-tag" id="logoTag">اختيارات منتقاة بعناية لإطلالتك اليومية</span>
-      </a>
-      <div class="bar-actions">
-        <form id="searchForm" class="search" role="search" onsubmit="return false;">
-          <input id="q" type="search" placeholder="ابحثي عن عطور، حقائب، توزيعات، أو ماركات..." aria-label="البحث في المنتجات" autocomplete="off">
-        </form>
-        <button type="button" id="langBtn" class="lang-btn" aria-label="Switch language">EN</button>
-      </div>
-    </div>
-    <nav id="nav" class="nav" aria-label="Main navigation"></nav>
-  </header>
-
-  <!-- شريط الأزرار البارز في أعلى الواجهة -->
-  <section class="tfb-hero-actions" aria-label="روابط المتاجر وكود الخصم والتواصل">
-    <!-- 1. رابط متجر أمازون -->
-    <a href="https://link.amazon/B0heua1qU"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="tfb-action-btn"
-       aria-label="تسوقي من متجر أمازون">
-      <span class="tfb-btn-icon" aria-hidden="true">🛍️</span>
-      <span>تسوقي من أمازون</span>
-    </a>
-
-    <!-- 2. رابط متجر نون -->
-    <a href="https://s.noon.com/25qBhkPLMoU"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="tfb-action-btn"
-       aria-label="عروض متجر نون">
-      <span class="tfb-btn-icon" aria-hidden="true">✨</span>
-      <span>عروض نون الحصرية</span>
-    </a>
-
-    <!-- 3. زر نسخ كود نون (مميز باللون الذهبي) -->
-    <button type="button"
-            class="tfb-action-btn tfb-action-btn--gold"
-            onclick="copyNoonCode()"
-            aria-label="انسخي كود نون LO10">
-      <span class="tfb-btn-icon" aria-hidden="true">🎁</span>
-      <span id="copyNoonText">انسخي كود نون: LO10</span>
-    </button>
-
-    <!-- 4. تيليجرام -->
-    <a href="https://t.me/TheFindsBoutique"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="tfb-action-btn tfb-action-btn--soft"
-       aria-label="انضم لقناة تيليجرام">
-      <span class="tfb-btn-icon" aria-hidden="true">💎</span>
-      <span>تيليجرام</span>
-    </a>
-
-    <!-- 5. إنستغرام -->
-    <a href="https://www.instagram.com/the_finds_edit12/"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="tfb-action-btn tfb-action-btn--soft"
-       aria-label="تابعنا على إنستغرام">
-      <span class="tfb-btn-icon" aria-hidden="true">📸</span>
-      <span>إنستغرام</span>
-    </a>
-  </section>
-
-  <main id="app" tabindex="-1">
-    <p class="status" role="status" aria-live="polite">جاري تحميل المختارات…</p>
-  </main>
-
-  <footer id="foot" class="foot"></footer>
-
-  <noscript><p class="status">Please turn on JavaScript to browse The Finds Boutique.</p></noscript>
-
-  <script src="./app.js" defer></script>
-
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1135112882656338&ev=PageView&noscript=1"
-  /></noscript>
-  <script>
-  function copyNoonCode() {
-    const code = 'LO10';
-    navigator.clipboard.writeText(code).then(function () {
-      const textEl = document.getElementById('copyNoonText');
-      textEl.textContent = 'تم النسخ: LO10 ✓';
-      if (typeof fbq === 'function') {
-        fbq('track', 'Lead', { content_name: 'Copy Noon Code LO10' });
-      }
-      setTimeout(function () {
-        textEl.textContent = 'انسخي كود نون: LO10';
-      }, 2500);
-    }).catch(function () {
-      alert('كود الخصم في نون: ' + code);
-    });
-  }
-
-  document.addEventListener('click', function (e) {
-    const link = e.target.closest('a[href]');
-    if (!link || typeof fbq !== 'function') return;
-    const href = link.href || '';
-    if (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('link.amazon') || href.includes('noon.com') || href.includes('alibaba.com')) {
-      const store = (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('link.amazon')) ? 'Amazon' : (href.includes('noon.com') ? 'Noon' : 'Alibaba');
-      fbq('track', 'InitiateCheckout', {
-        content_category: store,
-        content_name: (link.textContent || '').trim().slice(0, 100)
-      });
-      fbq('trackCustom', 'AffiliateClick', { store: store, url: href });
-    }
-  });
-  </script>
-</body>
-</html>
+    @keyframes tfbPulse {
+      0%, 100% { transform: scale(1); box-shadow:
