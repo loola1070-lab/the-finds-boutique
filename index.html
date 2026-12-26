@@ -177,3 +177,303 @@
       border: 1px solid #E8DDCF;
       border-radius: 14px;
       overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tfb-img-item:hover {
+      transform: translateY(-2px);
+      border-color: #B89A63;
+    }
+
+    .tfb-img-hero {
+      height: 175px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tfb-img-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tfb-img-sub {
+      height: 120px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tfb-img-item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .tfb-item-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: #514536;
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .tfb-text-card {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* تنسيق صور صفقات التوفير السريعة */
+    .tfb-banner-img-link {
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #B89A63;
+      box-shadow: 0 6px 16px rgba(81, 69, 54, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tfb-banner-img-link:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 10px 24px rgba(81, 69, 54, 0.22);
+    }
+
+    .tfb-banner-img-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .tfb-deals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tfb-hero-actions {
+        margin: 12px 12px 4px;
+        padding: 12px;
+        gap: 8px;
+      }
+      .tfb-action-btn {
+        font-size: 13px;
+        padding: 10px 14px;
+        flex: 1 1 calc(50% - 8px);
+      }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1135112882656338');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <a class="skip" id="skipLink" href="#app">تخطي إلى المنتجات</a>
+
+  <header class="top">
+    <div class="bar">
+      <a href="#home" id="logo" class="logo" aria-label="The Finds Boutique, home">
+        <span class="logo-name">The Finds Boutique</span>
+        <span class="logo-tag" id="logoTag">اختيارات منتقاة بعناية لكل يوم</span>
+      </a>
+      <div class="bar-actions">
+        <form id="searchForm" class="search" role="search" onsubmit="return false;">
+          <input id="q" type="search" placeholder="ابحث عن عطور، حقائب، توزيعات، أو ماركات..." aria-label="البحث في المنتجات" autocomplete="off">
+        </form>
+        <button type="button" id="langBtn" class="lang-btn" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+    <nav id="nav" class="nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <!-- شريط الأزرار البارز في أعلى الواجهة -->
+  <section class="tfb-hero-actions" aria-label="روابط المتاجر وكود الخصم والتواصل">
+    <a href="https://link.amazon/B0heua1qU"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="tfb-action-btn"
+       aria-label="تسوق من متجر أمازون">
+      <span class="tfb-btn-icon" aria-hidden="true">🛍️</span>
+      <span>تسوق من أمازون</span>
+    </a>
+
+    <a href="https://s.noon.com/25qBhkPLMoU"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="tfb-action-btn"
+       aria-label="عروض متجر نون">
+      <span class="tfb-btn-icon" aria-hidden="true">✨</span>
+      <span>عروض نون الحصرية</span>
+    </a>
+
+    <button type="button"
+            class="tfb-action-btn tfb-action-btn--gold"
+            onclick="copyNoonCode()"
+            aria-label="انسخ كود نون LO10">
+      <span class="tfb-btn-icon" aria-hidden="true">🎁</span>
+      <span id="copyNoonText">انسخ كود نون: LO10</span>
+    </button>
+
+    <a href="https://t.me/TheFindsBoutique"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="tfb-action-btn tfb-action-btn--soft"
+       aria-label="انضم لقناة تيليجرام">
+      <span class="tfb-btn-icon" aria-hidden="true">💎</span>
+      <span>تيليجرام</span>
+    </a>
+
+    <a href="https://www.instagram.com/the_finds_edit12/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="tfb-action-btn tfb-action-btn--soft"
+       aria-label="تابعنا على إنستغرام">
+      <span class="tfb-btn-icon" aria-hidden="true">📸</span>
+      <span>إنستغرام</span>
+    </a>
+  </section>
+
+  <!-- سكشن مختارات وعروض أمازون -->
+  <section class="tfb-deals-section" aria-label="مختارات وعروض أمازون">
+    <div class="tfb-section-header">
+      <h2>مختارات وعروض أمازون</h2>
+      <p>تجهيزات منزلية ومنتجات موسمية وعروض اقتصادية مختارة بعناية</p>
+    </div>
+
+    <div class="tfb-deals-grid">
+      <!-- 1. بطاقة الأجهزة المنزلية -->
+      <div class="tfb-deal-card">
+        <div class="tfb-card-title">
+          <span>الأجهزة المنزلية الذكية</span>
+          <span class="tfb-card-tag">الأكثر طلباً</span>
+        </div>
+        <div class="tfb-img-layout">
+          <a href="https://link.amazon/B06KqaVHx" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-hero">
+            <img src="https://files.catbox.moe/b8lv21.jpeg" alt="قلاية هوائية السيف">
+            <span class="tfb-item-badge">عرض مميز</span>
+          </a>
+          <div class="tfb-img-sub-row">
+            <a href="https://link.amazon/B02LucfVv" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="https://files.catbox.moe/muhdeb.jpeg" alt="مكنسة بيسيل">
+              <span class="tfb-item-badge">تسوّق الآن</span>
+            </a>
+            <a href="https://link.amazon/B090pUp0S" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="https://files.catbox.moe/9zrpdt.jpeg" alt="دفاية دريو">
+              <span class="tfb-item-badge">لفترة محدودة</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. بطاقة سلة رمضان والضيافة -->
+      <div class="tfb-deal-card">
+        <div class="tfb-card-title">
+          <span>سلة رمضان والضيافة</span>
+          <span class="tfb-card-tag">موسم رمضان</span>
+        </div>
+        <div class="tfb-img-layout">
+          <a href="https://link.amazon/B0aHTOPuu" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-hero">
+            <img src="https://m.media-amazon.com/images/I/61HUGBDFHcL._AC_UL640_FMwebp_QL65_.jpg" alt="ضيافة رمضان">
+            <span class="tfb-item-badge">اختيار أنيق</span>
+          </a>
+          <div class="tfb-img-sub-row">
+            <a href="https://www.amazon.sa/dp/B0BQQB822Q?tag=thefindsbouti-21" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="https://m.media-amazon.com/images/I/61-u5bxKUfL._AC_UL640_FMwebp_QL65_.jpg" alt="صحن فانوس للضيافة">
+              <span class="tfb-item-badge">اكتشف السعر</span>
+            </a>
+            <a href="https://www.amazon.sa/dp/B0GJQ3LRWK?tag=thefindsbouti-21" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="https://m.media-amazon.com/images/I/51pO+QdqPiL._AC_UL640_QL65_.jpg" alt="شنطة رمضان للضيافة">
+              <span class="tfb-item-badge">عرض اليوم</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. بطاقة صفقات التوفير السريعة (بالصور المصممة) -->
+      <div class="tfb-deal-card tfb-text-card">
+        <div class="tfb-card-title" style="margin-bottom: 4px;">
+          <span>صفقات التوفير السريعة</span>
+          <span class="tfb-card-tag">أمازون</span>
+        </div>
+
+        <a href="https://link.amazon/B090pUp0S" target="_blank" rel="noopener noreferrer" class="tfb-banner-img-link" aria-label="عروض الأجهزة الذكية">
+          <img src="https://files.catbox.moe/svai7d.jpeg" alt="عروض الأجهزة الذكية">
+        </a>
+
+        <a href="https://link.amazon/B08sarxlE" target="_blank" rel="noopener noreferrer" class="tfb-banner-img-link" aria-label="أقل من 19 ريال + توصيل مجاني">
+          <img src="https://files.catbox.moe/c0e6aa.jpeg" alt="أقل من 19 ريال + توصيل مجاني">
+        </a>
+
+        <a href="https://www.amazon.sa/s?i=electronics&rh=n%3A12463162031%2Cp_36%3A-9900&_encoding=UTF8&ascsubtag=srctok-4df6e088ceed339f&btn_ref=srctok-4df6e088ceed339f&btn_type=ss&content-id=amzn1.sym.adfb0cf9-3ced-4b74-9bed-895e4f14c416&linkCode=sl2&linkId=9ee236470e8e8d22ab5d888698c64e70&pd_rd_r=84ddf1a0-a8d0-4195-bc18-5ca5b1b8fecf&pd_rd_w=TR2pw&pd_rd_wg=vAFAP&pf_rd_p=adfb0cf9-3ced-4b74-9bed-895e4f14c416&pf_rd_r=3M313DHF2ZY0RJAVWJPP&tag=thefindsbouti-21&ref=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="tfb-banner-img-link" aria-label="إلكترونيات تحت 99 ريال">
+          <img src="https://files.catbox.moe/99zg33.jpeg" alt="إلكترونيات تحت 99 ريال">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main id="app" tabindex="-1">
+    <p class="status" role="status" aria-live="polite">جاري تحميل المختارات…</p>
+  </main>
+
+  <footer id="foot" class="foot"></footer>
+
+  <noscript><p class="status">Please turn on JavaScript to browse The Finds Boutique.</p></noscript>
+
+  <script src="./app.js" defer></script>
+
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1135112882656338&ev=PageView&noscript=1"
+  /></noscript>
+  <script>
+  function copyNoonCode() {
+    const code = 'LO10';
+    navigator.clipboard.writeText(code).then(function () {
+      const textEl = document.getElementById('copyNoonText');
+      textEl.textContent = 'تم النسخ: LO10 ✓';
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', { content_name: 'Copy Noon Code LO10' });
+      }
+      setTimeout(function () {
+        textEl.textContent = 'انسخ كود نون: LO10';
+      }, 2500);
+    }).catch(function () {
+      alert('كود الخصم في نون: ' + code);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href]');
+    if (!link || typeof fbq !== 'function') return;
+    const href = link.href || '';
+    if (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('link.amazon') || href.includes('noon.com') || href.includes('alibaba.com')) {
+      const store = (href.includes('amazon.sa') || href.includes('amzn.to') || href.includes('link.amazon')) ? 'Amazon' : (href.includes('noon.com') ? 'Noon' : 'Alibaba');
+      fbq('track', 'InitiateCheckout', {
+        content_category: store,
+        content_name: (link.textContent || '').trim().slice(0, 100)
+      });
+      fbq('trackCustom', 'AffiliateClick', { store: store, url: href });
+    }
+  });
+  </script>
+</body>
+</html>
