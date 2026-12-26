@@ -101,6 +101,194 @@
       50% { transform: translateY(-2px); }
     }
 
+    /* === سكشن مختارات وعروض أمازون === */
+    .tfb-deals-section {
+      max-width: 1120px;
+      margin: 36px auto;
+      padding: 0 16px;
+      direction: rtl;
+      font-family: 'Tajawal', 'Jost', sans-serif;
+    }
+
+    .tfb-section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tfb-section-header h2 {
+      color: #514536;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+    }
+
+    .tfb-section-header p {
+      color: #6B5D4D;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .tfb-deals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tfb-deal-card {
+      background: linear-gradient(180deg, #F8F5EF 0%, #E8DDCF 100%);
+      border: 1.5px solid #B89A63;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(81, 69, 54, 0.07);
+    }
+
+    .tfb-card-title {
+      color: #514536;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tfb-card-tag {
+      background-color: #B89A63;
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .tfb-img-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .tfb-img-item {
+      position: relative;
+      display: block;
+      background-color: #FFFDF9;
+      border: 1px solid #E8DDCF;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tfb-img-item:hover {
+      transform: translateY(-2px);
+      border-color: #B89A63;
+    }
+
+    .tfb-img-hero {
+      height: 175px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tfb-img-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tfb-img-sub {
+      height: 120px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tfb-img-item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .tfb-item-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: #514536;
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .tfb-text-card {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .tfb-quick-link-box {
+      background-color: #FFFDF9;
+      border: 1px solid #E8DDCF;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .tfb-quick-link-box h4 {
+      color: #514536;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+    }
+
+    .tfb-quick-link-box p {
+      color: #6B5D4D;
+      font-size: 12px;
+      margin: 0 0 10px 0;
+      line-height: 1.5;
+    }
+
+    .tfb-promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 6px;
+      background-color: #514536;
+      color: #FFFDF9 !important;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 50px;
+      border: 1.5px solid #B89A63;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      animation: tfbDealsPulse 2.2s infinite;
+    }
+
+    .tfb-promo-btn:hover {
+      background-color: #B89A63;
+      transform: translateY(-2px);
+      animation: none;
+    }
+
+    @keyframes tfbDealsPulse {
+      0% { box-shadow: 0 0 0 0 rgba(184, 154, 99, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(184, 154, 99, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(184, 154, 99, 0); }
+    }
+
+    @media (max-width: 900px) {
+      .tfb-deals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
       .tfb-hero-actions {
         margin: 12px 12px 4px;
@@ -150,7 +338,6 @@
 
   <!-- شريط الأزرار البارز في أعلى الواجهة -->
   <section class="tfb-hero-actions" aria-label="روابط المتاجر وكود الخصم والتواصل">
-    <!-- 1. رابط متجر أمازون -->
     <a href="https://link.amazon/B0heua1qU"
        target="_blank"
        rel="noopener noreferrer"
@@ -160,7 +347,6 @@
       <span>تسوق من أمازون</span>
     </a>
 
-    <!-- 2. رابط متجر نون -->
     <a href="https://s.noon.com/25qBhkPLMoU"
        target="_blank"
        rel="noopener noreferrer"
@@ -170,7 +356,6 @@
       <span>عروض نون الحصرية</span>
     </a>
 
-    <!-- 3. زر نسخ كود نون (مع نبض هادئ) -->
     <button type="button"
             class="tfb-action-btn tfb-action-btn--gold"
             onclick="copyNoonCode()"
@@ -179,7 +364,6 @@
       <span id="copyNoonText">انسخ كود نون: LO10</span>
     </button>
 
-    <!-- 4. تيليجرام -->
     <a href="https://t.me/TheFindsBoutique"
        target="_blank"
        rel="noopener noreferrer"
@@ -189,7 +373,6 @@
       <span>تيليجرام</span>
     </a>
 
-    <!-- 5. إنستغرام -->
     <a href="https://www.instagram.com/the_finds_edit12/"
        target="_blank"
        rel="noopener noreferrer"
@@ -198,6 +381,99 @@
       <span class="tfb-btn-icon" aria-hidden="true">📸</span>
       <span>إنستغرام</span>
     </a>
+  </section>
+
+  <!-- سكشن مختارات وعروض أمازون -->
+  <section class="tfb-deals-section" aria-label="مختارات وعروض أمازون">
+    <div class="tfb-section-header">
+      <h2>مختارات وعروض أمازون</h2>
+      <p>تجهيزات منزلية ومنتجات موسمية وعروض اقتصادية مختارة بعناية</p>
+    </div>
+
+    <div class="tfb-deals-grid">
+      <!-- 1. بطاقة الأجهزة المنزلية -->
+      <div class="tfb-deal-card">
+        <div class="tfb-card-title">
+          <span>الأجهزة المنزلية الذكية</span>
+          <span class="tfb-card-tag">الأكثر طلباً</span>
+        </div>
+        <div class="tfb-img-layout">
+          <a href="https://link.amazon/B06KqaVHx" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-hero">
+            <img src="https://files.catbox.moe/b8lv21.jpeg" alt="قلاية هوائية السيف">
+            <span class="tfb-item-badge">عرض مميز</span>
+          </a>
+          <div class="tfb-img-sub-row">
+            <a href="https://link.amazon/B02LucfVv" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="https://files.catbox.moe/muhdeb.jpeg" alt="مكنسة بيسيل">
+              <span class="tfb-item-badge">تسوّقي الآن</span>
+            </a>
+            <a href="https://link.amazon/B090pUp0S" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="https://files.catbox.moe/9zrpdt.jpeg" alt="دفاية دريو">
+              <span class="tfb-item-badge">لفترة محدودة</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. بطاقة سلة رمضان والضيافة -->
+      <div class="tfb-deal-card">
+        <div class="tfb-card-title">
+          <span>سلة رمضان والضيافة</span>
+          <span class="tfb-card-tag">موسم رمضان</span>
+        </div>
+        <div class="tfb-img-layout">
+          <a href="https://link.amazon/B0aHTOPuu" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-hero">
+            <img src="رابط_صورة_تقديمات_رمضان_هنا" alt="ضيافة رمضان">
+            <span class="tfb-item-badge">اختيار أنيق</span>
+          </a>
+          <div class="tfb-img-sub-row">
+            <a href="https://link.amazon/B0aHTOPuu" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="رابط_صورة_فانوس_أو_مبخرة_هنا" alt="فانوس رمضان">
+              <span class="tfb-item-badge">اكتشفي السعر</span>
+            </a>
+            <a href="https://link.amazon/B0aHTOPuu" target="_blank" rel="noopener noreferrer" class="tfb-img-item tfb-img-sub">
+              <img src="رابط_صورة_زينة_رمضان_هنا" alt="زينة رمضان">
+              <span class="tfb-item-badge">عرض اليوم</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. بطاقة صفقات التوفير السريعة -->
+      <div class="tfb-deal-card tfb-text-card">
+        <div class="tfb-card-title" style="margin-bottom: 4px;">
+          <span>صفقات التوفير السريعة</span>
+          <span class="tfb-card-tag">أمازون</span>
+        </div>
+
+        <div class="tfb-quick-link-box">
+          <h4>عروض الأجهزة الذكية</h4>
+          <p>اكتشفي أحدث تخفيضات الأجهزة المنزلية والذكية في أمازون السعودية.</p>
+          <a href="https://link.amazon/B090pUp0S" target="_blank" rel="noopener noreferrer" class="tfb-promo-btn">
+            <span>تسوّقي الأجهزة الآن</span>
+            <span>←</span>
+          </a>
+        </div>
+
+        <div class="tfb-quick-link-box">
+          <h4>أقل من 19 ريال + توصيل مجاني</h4>
+          <p>عروض أمازون الرهيبة بأسعار اقتصادية وتوصيل مجاني على منتجات مختارة.</p>
+          <a href="https://link.amazon/B08sarxlE" target="_blank" rel="noopener noreferrer" class="tfb-promo-btn">
+            <span>تسوّقي العروض الآن</span>
+            <span>←</span>
+          </a>
+        </div>
+
+        <div class="tfb-quick-link-box">
+          <h4>إلكترونيات تحت 99 ريال</h4>
+          <p>تخفيضات مستمرة على الإكسسوارات والإلكترونيات اليومية.</p>
+          <a href="https://www.amazon.sa/s?i=electronics&rh=n%3A12463162031%2Cp_36%3A-9900&_encoding=UTF8&ascsubtag=srctok-4df6e088ceed339f&btn_ref=srctok-4df6e088ceed339f&btn_type=ss&content-id=amzn1.sym.adfb0cf9-3ced-4b74-9bed-895e4f14c416&linkCode=sl2&linkId=9ee236470e8e8d22ab5d888698c64e70&pd_rd_r=84ddf1a0-a8d0-4195-bc18-5ca5b1b8fecf&pd_rd_w=TR2pw&pd_rd_wg=vAFAP&pf_rd_p=adfb0cf9-3ced-4b74-9bed-895e4f14c416&pf_rd_r=3M313DHF2ZY0RJAVWJPP&tag=thefindsbouti-21&ref=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="tfb-promo-btn">
+            <span>اكتشفي التخفيضات</span>
+            <span>←</span>
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <main id="app" tabindex="-1">
