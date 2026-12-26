@@ -231,12 +231,75 @@
       gap: 12px;
     }
 
+    /* === تطوير البطاقة الثالثة: ألوان وميض + أيقونات جذابة === */
     .tfb-quick-link-box {
-      background-color: #FFFDF9;
-      border: 1px solid #E8DDCF;
+      position: relative;
+      overflow: hidden;
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px 14px;
       text-align: center;
+      border: 1.5px solid #B89A63;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tfb-quick-link-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(81, 69, 54, 0.16);
+    }
+
+    /* لمعة ضوئية متحركة فوق المربع نفسه */
+    .tfb-quick-link-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent,
+        rgba(255, 253, 249, 0.45),
+        transparent
+      );
+      animation: tfbCardShimmer 3.8s infinite;
+      pointer-events: none;
+    }
+
+    .tfb-box-smart {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F1E8D8 100%);
+    }
+
+    .tfb-box-19 {
+      background: linear-gradient(135deg, #172D35 0%, #24434E 100%);
+      border-color: #C5A572;
+    }
+    .tfb-box-19 h4,
+    .tfb-box-19 p {
+      color: #FFFDF9 !important;
+    }
+
+    .tfb-box-99 {
+      background: linear-gradient(135deg, #514536 0%, #6D5D49 100%);
+      border-color: #C5A572;
+    }
+    .tfb-box-99 h4,
+    .tfb-box-99 p {
+      color: #FFFDF9 !important;
+    }
+
+    .tfb-box-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 20px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #B89A63 0%, #D4BC8B 100%);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(184, 154, 99, 0.4);
+      animation: tfbIconBounce 2.6s infinite ease-in-out;
     }
 
     .tfb-quick-link-box h4 {
@@ -271,10 +334,28 @@
       animation: tfbDealsPulse 2.2s infinite;
     }
 
+    .tfb-box-19 .tfb-promo-btn,
+    .tfb-box-99 .tfb-promo-btn {
+      background: linear-gradient(135deg, #C5A572 0%, #B89A63 100%);
+      color: #172D35 !important;
+      border-color: #FFFDF9;
+    }
+
     .tfb-promo-btn:hover {
       background-color: #B89A63;
       transform: translateY(-2px);
       animation: none;
+    }
+
+    @keyframes tfbCardShimmer {
+      0% { left: -130%; }
+      40% { left: 140%; }
+      100% { left: 140%; }
+    }
+
+    @keyframes tfbIconBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
     }
 
     @keyframes tfbDealsPulse {
@@ -446,7 +527,8 @@
           <span class="tfb-card-tag">أمازون</span>
         </div>
 
-        <div class="tfb-quick-link-box">
+        <div class="tfb-quick-link-box tfb-box-smart">
+          <div class="tfb-box-icon" aria-hidden="true">⚡</div>
           <h4>عروض الأجهزة الذكية</h4>
           <p>اكتشف أحدث تخفيضات الأجهزة المنزلية والذكية في أمازون السعودية.</p>
           <a href="https://link.amazon/B090pUp0S" target="_blank" rel="noopener noreferrer" class="tfb-promo-btn">
@@ -455,7 +537,8 @@
           </a>
         </div>
 
-        <div class="tfb-quick-link-box">
+        <div class="tfb-quick-link-box tfb-box-19">
+          <div class="tfb-box-icon" aria-hidden="true">🔥</div>
           <h4>أقل من 19 ريال + توصيل مجاني</h4>
           <p>عروض أمازون الرهيبة بأسعار اقتصادية وتوصيل مجاني على منتجات مختارة.</p>
           <a href="https://link.amazon/B08sarxlE" target="_blank" rel="noopener noreferrer" class="tfb-promo-btn">
@@ -464,7 +547,8 @@
           </a>
         </div>
 
-        <div class="tfb-quick-link-box">
+        <div class="tfb-quick-link-box tfb-box-99">
+          <div class="tfb-box-icon" aria-hidden="true">🎧</div>
           <h4>إلكترونيات تحت 99 ريال</h4>
           <p>تخفيضات مستمرة على الإكسسوارات والإلكترونيات اليومية.</p>
           <a href="https://www.amazon.sa/s?i=electronics&rh=n%3A12463162031%2Cp_36%3A-9900&_encoding=UTF8&ascsubtag=srctok-4df6e088ceed339f&btn_ref=srctok-4df6e088ceed339f&btn_type=ss&content-id=amzn1.sym.adfb0cf9-3ced-4b74-9bed-895e4f14c416&linkCode=sl2&linkId=9ee236470e8e8d22ab5d888698c64e70&pd_rd_r=84ddf1a0-a8d0-4195-bc18-5ca5b1b8fecf&pd_rd_w=TR2pw&pd_rd_wg=vAFAP&pf_rd_p=adfb0cf9-3ced-4b74-9bed-895e4f14c416&pf_rd_r=3M313DHF2ZY0RJAVWJPP&tag=thefindsbouti-21&ref=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="tfb-promo-btn">
